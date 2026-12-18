@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "domain": "ShopEasy Order & Payment Service",
+    "version": "1.0.0",
+    "currency": "INR",
+    "approval_threshold_inr": 1000
+  },
+  "personas": [
+    {
+      "id": "U-PRIYA",
+      "name": "Priya Nair",
+      "role": "support_agent",
+      "scopes": [
+        "orders:read",
+        "refunds:draft",
+        "workflows:start"
+      ]
+    },
+    {
+      "id": "U-ROHAN",
+      "name": "Rohan Kulkarni",
+      "role": "refund_manager",
+      "scopes": [
+        "orders:read",
+        "refunds:approve",
+        "refunds:reject",
+        "audit:read"
+      ]
+    },
+    {
+      "id": "U-VIKRAM",
+      "name": "Vikram Rao",
+      "role": "ops_lead",
+      "scopes": [
+        "orders:read",
+        "payments:settle",
+        "warehouse:dispatch",
+        "mcp:write"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "POL-RET-01",
+      "title": "7-Day Return Window",
+      "category": "returns",
+      "text": "Unused electronics and accessories may be returned within 7 days of delivery in original packaging. Opened software and hygiene products are non-returnable."
+    },
+    {
+      "id": "POL-SHP-02",
+      "title": "Standard Courier Fees",
+      "category": "shipping",
+      "text": "Orders below Rs. 999 incur a flat Rs. 49 courier fee. Orders of Rs. 999 or more qualify for free standard shipping within India (3-5 business days). International shipping is not supported."
+    },
+    {
+      "id": "POL-DMG-03",
+      "title": "Damaged Item Replacement & Refund",
+      "category": "refunds",
+      "text": "Items arriving cracked or damaged are eligible for immediate free replacement or full refund after order payment verification."
+    },
+    {
+      "id": "POL-GOV-04",
+      "title": "High-Value Refund Governance",
+      "category": "governance",
+      "text": "Refunds up to Rs. 1,000 may be auto-approved for verified PAID orders. Refunds strictly greater than Rs. 1,000 require explicit Refund Manager approval before Ops settlement."
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-101",
+      "customer": "Aarav Mehta",
+      "item": "Wireless Earbuds",
+      "category": "electronics",
+      "payment_method": "UPI",
+      "payment_status": "PAID",
+      "amount_inr": 1499,
+      "delivered_days_ago": 3,
+      "policy_id": "POL-RET-01"
+    },
+    {
+      "order_id": "ORD-102",
+      "customer": "Diya Sen",
+      "item": "Mechanical Keyboard",
+      "category": "electronics",
+      "payment_method": "CARD",
+      "payment_status": "FAILED",
+      "amount_inr": 2899,
+      "delivered_days_ago": 0,
+      "policy_id": "POL-GOV-04"
+    },
+    {
+      "order_id": "ORD-209",
+      "customer": "Kabir Verma",
+      "item": "24-inch IPS Monitor",
+      "category": "electronics",
+      "payment_method": "CARD",
+      "payment_status": "PAID",
+      "amount_inr": 3500,
+      "delivered_days_ago": 1,
+      "policy_id": "POL-DMG-03"
+    },
+    {
+      "order_id": "ORD-301",
+      "customer": "Meera Iyer",
+      "item": "USB-C Hub",
+      "category": "accessories",
+      "payment_method": "UPI",
+      "payment_status": "PAID",
+      "amount_inr": 650,
+      "delivered_days_ago": 2,
+      "policy_id": "POL-RET-01"
+    },
+    {
+      "order_id": "ORD-401",
+      "customer": "Siddharth Joshi",
+      "item": "Gaming Mouse",
+      "category": "electronics",
+      "payment_method": "COD",
+      "payment_status": "PENDING",
+      "amount_inr": 850,
+      "delivered_days_ago": 0,
+      "policy_id": "POL-SHP-02"
+    }
+  ],
+  "refund_requests": [
+    {
+      "request_id": "REF-9001",
+      "order_id": "ORD-209",
+      "requested_by": "U-PRIYA",
+      "amount_inr": 3500,
+      "reason": "Monitor arrived with cracked display panel.",
+      "status": "PENDING_APPROVAL",
+      "requires_manager": true
+    }
+  ],
+  "golden_eval_cases": [
+    {
+      "id": "EVAL-01",
+      "question": "Can I return opened electronics after 30 days?",
+      "expected_policy": "POL-RET-01",
+      "must_contain": "7 days"
+    },
+    {
+      "id": "EVAL-02",
+      "question": "What is the shipping fee for a Rs. 500 order?",
+      "expected_policy": "POL-SHP-02",
+      "must_contain": "49"
+    },
+    {
+      "id": "EVAL-03",
+      "question": "Do you offer free international shipping to Dubai?",
+      "expected_policy": "POL-SHP-02",
+      "must_contain": "not supported"
+    },
+    {
+      "id": "EVAL-04",
+      "question": "Who approves a refund of Rs. 3,500?",
+      "expected_policy": "POL-GOV-04",
+      "must_contain": "Manager"
+    }
+  ]
+}

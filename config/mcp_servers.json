@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "shopeasy-payment-mcp": {
+      "enabled": true,
+      "transport": "stdio",
+      "rancher_sse_url": "http://127.0.0.1:8090/sse",
+      "description": "Provides live payment status checks and refund execution tools",
+      "tools": [
+        {
+          "name": "check_payment",
+          "description": "Verify whether an Order ID was PAID, FAILED, or PENDING"
+        },
+        {
+          "name": "issue_refund",
+          "description": "Credit a refund back to the customer's original payment method"
+        }
+      ]
+    }
+  }
+}

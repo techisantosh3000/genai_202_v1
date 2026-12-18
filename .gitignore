@@ -1,0 +1,68 @@
+﻿# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter Notebook Checkpoints & Temp Files
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# Generated Runtime MCP Script
+mcp_server/_stdio_payment_server.py
+
+# Local Vector DB, Phoenix Traces & SQLite Stores
+qdrant_storage/
+*.db
+*.sqlite
+*.sqlite3
+phoenix_data/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Archives & Distribution Artifacts
+*.zip
+*.tar.gz
+dist/
+build/
+*.egg-info/
+
+# Windows & IDE Artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# Jupyter Converted Outputs
+*.nbconvert.ipynb
+
+# Local Logs, Temp Files & Docker Data
+*.log
+*.bak
+*.tmp
+*.orig
+neo4j_data/
+milvus_data/
+
+# Large Binaries & Model Weights
+*.dll
+*.lib
+*.bin
+*.safetensors
+*.gguf
+*.onnx
